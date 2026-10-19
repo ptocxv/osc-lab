@@ -34,7 +34,21 @@ void dpl_free(dplist_t **list) {
 
     //TODO: add your code here
     //Do extensive testing with valgrind. 
+    
+    if(*list == NULL) return;
+    if((*list)->head == NULL){
+        free((*list)->head);
+        return;
+    };
 
+    dplist_node_t *node_curr = (*list)->head;
+
+    while(node_curr != NULL){
+        dplist_node_t *node_next = node_curr->next;
+        free(node_curr);
+        node_curr = node_next;
+    }
+    free(*list);
 }
 
 /* Important note: to implement any list manipulation operator (insert, append, delete, sort, ...), always be aware of the following cases:
