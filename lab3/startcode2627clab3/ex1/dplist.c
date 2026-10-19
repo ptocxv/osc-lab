@@ -89,32 +89,120 @@ dplist_t *dpl_insert_at_index(dplist_t *list, element_t element, int index) {
 dplist_t *dpl_remove_at_index(dplist_t *list, int index) {
 
     //TODO: add your code here
+
+    if(list == NULL) return NULL;
+    if(list->head == NULL) return list;
+    if(dpl_size(list) == 1){
+        list->head = NULL;
+        return list;
+    };
+
+    int ref_index = index;
+    if(index >= dpl_size(list)) ref_index = dpl_size(list) - 1;
+    if(index < 0) ref_index = 0;
+
+    dplist_node_t *ref_at_index = dpl_get_reference_at_index(list, ref_index);
+
+    if(ref_index = 0){
+        ref_at_index->next->prev = ref_at_index->prev;
+    }else if(ref_index = dpl_size(list) - 1){
+        ref_at_index->prev->next = ref_at_index->next;
+    }else{
+        ref_at_index->next->prev = ref_at_index->prev;
+        ref_at_index->prev->next = ref_at_index->next;
+    }
+    
     return NULL;
 }
 
 int dpl_size(dplist_t *list) {
 
     //TODO: add your code here
+
+    if(list == NULL) return -1;
+    if(list->head == NULL) return 0;
+
+    dplist_node_t *node_curr = list->head;
+    int id_curr = 0;
+
+    while(node_curr->next != NULL){
+        node_curr = node_curr->next;
+        id_curr++;
+    }
+
+    return id_curr + 1;
+
     return -1;
 }
 
 dplist_node_t *dpl_get_reference_at_index(dplist_t *list, int index) {
     //int count = 0 ;
     dplist_node_t *dummy = NULL;
-
+    
     //TODO: add your code here
+
+    if(list == NULL) return NULL;
+    if(list->head == NULL) return NULL;
+
+    int ref_index = index;
+    if(index >= dpl_size(list)) ref_index = dpl_size(list) - 1;
+    if(index < 0) ref_index = 0;
+
+    dplist_node_t *node_curr = list->head;
+    int id_curr = 0;
+
+    while(id_curr < ref_index){
+        node_curr = node_curr->next;
+        id_curr++;
+    }
+
+    return node_curr;
+
     return dummy;
 }
 
 element_t dpl_get_element_at_index(dplist_t *list, int index) {
 
     //TODO: add your code here
+
+    if(list == NULL) return NULL;
+    if(list->head == NULL) return NULL;
+
+    int ref_index = index;
+    if(index >= dpl_size(list)) ref_index = dpl_size(list) - 1;
+    if(index < 0) ref_index = 0;
+
+    dplist_node_t *node_curr = list->head;
+    int id_curr = 0;
+
+    while(id_curr < ref_index){
+        node_curr = node_curr->next;
+        id_curr++;
+    }
+
+    return node_curr;
+
     return '\e';
 }
 
 int dpl_get_index_of_element(dplist_t *list, element_t element) {
 
     //TODO: add your code here
+
+    if(list == NULL) return NULL;
+    if(list->head == NULL) return NULL;
+
+    dplist_node_t *node_curr = list->head;
+    int id_curr = 0;
+
+    while(id_curr < dpl_size(list)){
+        if(node_curr->element = element) return id_curr;
+        else{
+            node_curr = node_curr->next;
+            id_curr++;
+        }
+    }
+
     return -1;
 }
 

@@ -30,5 +30,7 @@ int main(void)
 
     dpl_free(&numbers);
 
+    printf("All Exercise 1 tests passed.\n");
+
     return 0;
 }
