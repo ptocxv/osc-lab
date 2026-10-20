@@ -194,7 +194,7 @@ element_t dpl_get_element_at_index(dplist_t *list, int index) {
         id_curr++;
     }
 
-    return node_curr;
+    return node_curr->element;
 
     return '\e';
 }
@@ -210,7 +210,7 @@ int dpl_get_index_of_element(dplist_t *list, element_t element) {
     int id_curr = 0;
 
     while(id_curr < dpl_size(list)){
-        if(node_curr->element = element) return id_curr;
+        if(node_curr->element == element) return id_curr;
         else{
             node_curr = node_curr->next;
             id_curr++;

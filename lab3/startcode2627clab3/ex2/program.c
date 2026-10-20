@@ -19,18 +19,21 @@ int main(void)
     ck_assert_msg(numbers != NULL, "numbers = NULL, List not created");
     ck_assert_msg(dpl_size(numbers) == 0, "Numbers may not contain elements.");
 
-    dpl_insert_at_index(numbers, 'a', 0);
+    dpl_insert_at_index(numbers, "hello0", 0);
     ck_assert_msg(dpl_size(numbers) == 1, "Numbers must contain 1 element.");
 
-    dpl_insert_at_index(numbers, '\e', -1);
+
+    dpl_insert_at_index(numbers, "hello1", -1);
     ck_assert_msg(dpl_size(numbers) == 2, "Numbers must contain 2 elements.");
 
-    dpl_insert_at_index(numbers, 'b', 100);
+    dpl_insert_at_index(numbers, "hello2", 100);
     ck_assert_msg(dpl_size(numbers) == 3, "Numbers must contain 3 elements.");
+
+    ck_assert_msg(dpl_get_element_at_index(numbers, 2) == "hello2", "The string is wrong");
 
     dpl_free(&numbers);
 
-    printf("All Exercise 1 tests passed.\n");
+    printf("All Exercise 2 tests passed.\n");
 
     return 0;
 }
