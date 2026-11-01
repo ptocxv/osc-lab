@@ -271,7 +271,7 @@
 
         dplist_node_t *node_curr = list->head;
 
-        while(node_curr->next != NULL){
+        while(node_curr != NULL){
             if(node_curr == reference) return node_curr->element;
             node_curr = node_curr->next;
         }
