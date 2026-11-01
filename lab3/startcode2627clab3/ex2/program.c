@@ -26,10 +26,15 @@ int main(void)
     dpl_insert_at_index(numbers, "hello1", -1);
     ck_assert_msg(dpl_size(numbers) == 2, "Numbers must contain 2 elements.");
 
-    dpl_insert_at_index(numbers, "hello2", 100);
+    char insert_str[100] = "hello2";
+    //char* insert_str = "hello2";
+    dpl_insert_at_index(numbers, insert_str, 100);
     ck_assert_msg(dpl_size(numbers) == 3, "Numbers must contain 3 elements.");
 
-    ck_assert_msg(dpl_get_element_at_index(numbers, 2) == "hello2", "The string is wrong");
+    char test_str[100] = "hello2";
+    //char* test_str = "hello2";
+    //ck_assert_msg(dpl_get_element_at_index(numbers, 2) == test_str, "The string is wrong");
+    ck_assert_msg(strcmp(dpl_get_element_at_index(numbers, 2), test_str) == 0, "The string is wrong");
 
     dpl_free(&numbers);
 

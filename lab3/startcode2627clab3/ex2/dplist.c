@@ -117,9 +117,9 @@ dplist_t *dpl_remove_at_index(dplist_t *list, int index) {
 
     dplist_node_t *ref_at_index = dpl_get_reference_at_index(list, ref_index);
 
-    if(ref_index = 0){
+    if(ref_index == 0){
         ref_at_index->next->prev = ref_at_index->prev;
-    }else if(ref_index = dpl_size(list) - 1){
+    }else if(ref_index == dpl_size(list) - 1){
         ref_at_index->prev->next = ref_at_index->next;
     }else{
         ref_at_index->next->prev = ref_at_index->prev;
@@ -196,21 +196,21 @@ element_t dpl_get_element_at_index(dplist_t *list, int index) {
 
     return node_curr->element;
 
-    return '\e';
+    return NULL;
 }
 
 int dpl_get_index_of_element(dplist_t *list, element_t element) {
 
     //TODO: add your code here
 
-    if(list == NULL) return NULL;
-    if(list->head == NULL) return NULL;
+    if(list == NULL) return -1;
+    if(list->head == NULL) return -1;
 
     dplist_node_t *node_curr = list->head;
     int id_curr = 0;
 
     while(id_curr < dpl_size(list)){
-        if(node_curr->element == element) return id_curr;
+        if(strcmp(node_curr->element, element) == 0) return id_curr;
         else{
             node_curr = node_curr->next;
             id_curr++;
