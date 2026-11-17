@@ -14,7 +14,7 @@ int main()
 {
     FILE *f = open_db("sensor_db.csv", true);
 
-    sleep(1);
+    //sleep(1);
     sensor_id_t id = 1;
     sensor_value_t v = 0.001;
     sensor_ts_t ts = time(NULL);
@@ -28,7 +28,7 @@ int main()
     v = 0.003;
     ts = time(NULL);
     insert_sensor(f, id, v, ts);
-    sleep(5);
+    //sleep(5);
     insert_sensor(f, 4, v, ts);
 
     close_db(f);
