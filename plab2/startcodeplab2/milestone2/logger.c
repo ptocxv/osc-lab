@@ -11,8 +11,8 @@
 #define WRITE_END 1
 #define BUFFER_SIZE 256
 
-pid_t pid;
-int fd[2];
+static pid_t pid;
+static int fd[2];
 
 int create_log_process(){
 
@@ -39,25 +39,28 @@ int create_log_process(){
         ssize_t log_msg_size;
         while((log_msg_size = read(fd[READ_END], log_msg, BUFFER_SIZE - 1)) > 0){
             
-            // readln : read till "\n" instead of "\0" ?
-            log_msg[log_msg_size] = '\0';      
             time_t timestamp = time(NULL);
-
+            // "%s" writes only until "\0" -> padding is ignored
             fprintf(logfile, "%d - %ld - %s\n", sequence_number,(long)timestamp, log_msg);
             sequence_number++;
             
+            // immediately write the log message to the log file, not storing it in memory
             fflush(logfile);
         }
         fclose(logfile);
         close(fd[READ_END]);
-        exit(EXIT_SUCCESS);
+        _exit(EXIT_SUCCESS);
     }
     return 0;
 }
 
 int write_to_log_process(char *msg){
     if(pid > 0){ // parent
-        write(fd[WRITE_END], msg, BUFFER_SIZE-1);
+        
+        char msg_padding[BUFFER_SIZE] = "\0"; // create buffer of size BUFFER_SIZE
+        snprintf(msg_padding, sizeof msg_padding, "%s", msg); // copy msg into the buffer -> padding after meaningful msg
+
+        write(fd[WRITE_END], msg_padding, BUFFER_SIZE-1);
     }
     else{ // child
         
