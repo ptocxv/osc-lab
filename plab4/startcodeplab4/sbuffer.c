@@ -6,6 +6,8 @@
 #include <stdio.h>
 #include "sbuffer.h"
 
+#include <pthread.h>
+
 /**
  * basic node for the buffer, these nodes are linked together to create the buffer
  */
@@ -22,11 +24,18 @@ struct sbuffer {
     sbuffer_node_t *tail;       /**< a pointer to the last node in the buffer */
 };
 
+pthread_mutex_t sbMutex;
+pthread_cond_t sbCondvar; 
+
 int sbuffer_init(sbuffer_t **buffer) {
     *buffer = malloc(sizeof(sbuffer_t));
     if (*buffer == NULL) return SBUFFER_FAILURE;
     (*buffer)->head = NULL;
     (*buffer)->tail = NULL;
+
+    pthread_mutex_init(&sbMutex, NULL);
+    pthread_cond_init(&sbCondvar, NULL);
+
     return SBUFFER_SUCCESS;
 }
 
@@ -35,20 +44,42 @@ int sbuffer_free(sbuffer_t **buffer) {
     if ((buffer == NULL) || (*buffer == NULL)) {
         return SBUFFER_FAILURE;
     }
+
+    pthread_mutex_lock(&sbMutex);
+
     while ((*buffer)->head) {
         dummy = (*buffer)->head;
         (*buffer)->head = (*buffer)->head->next;
         free(dummy);
     }
+
+    pthread_mutex_unlock(&sbMutex);
+
+    pthread_mutex_destroy(&sbMutex);
+    pthread_cond_destroy(&sbCondvar);
+
     free(*buffer);
     *buffer = NULL;
     return SBUFFER_SUCCESS;
 }
 
-int sbuffer_remove(sbuffer_t *buffer, sensor_data_t *data) {
+int sbuffer_remove(sbuffer_t *buffer, sensor_data_t *data) {   
     sbuffer_node_t *dummy;
     if (buffer == NULL) return SBUFFER_FAILURE;
-    if (buffer->head == NULL) return SBUFFER_NO_DATA;
+    
+    pthread_mutex_lock(&sbMutex);
+    
+    //if (buffer->head == NULL) return SBUFFER_NO_DATA;
+    while(buffer->head == NULL){
+        pthread_cond_wait(&sbCondvar, &sbMutex);
+    }
+
+    if(buffer->head->data.id == 0){ // end-of-stream marker (EOS)
+        pthread_cond_broadcast(&sbCondvar);  // ensure all reader threads wake up and detect EOS
+        pthread_mutex_unlock(&sbMutex);
+        return SBUFFER_NO_DATA;
+    }
+    
     *data = buffer->head->data;
     dummy = buffer->head;
     if (buffer->head == buffer->tail) // buffer has only one node
@@ -59,6 +90,9 @@ int sbuffer_remove(sbuffer_t *buffer, sensor_data_t *data) {
         buffer->head = buffer->head->next;
     }
     free(dummy);
+
+    pthread_mutex_unlock(&sbMutex);
+
     return SBUFFER_SUCCESS;
 }
 
@@ -69,6 +103,9 @@ int sbuffer_insert(sbuffer_t *buffer, sensor_data_t *data) {
     if (dummy == NULL) return SBUFFER_FAILURE;
     dummy->data = *data;
     dummy->next = NULL;
+
+    pthread_mutex_lock(&sbMutex);
+
     if (buffer->tail == NULL) // buffer empty (buffer->head should also be NULL
     {
         buffer->head = buffer->tail = dummy;
@@ -77,5 +114,9 @@ int sbuffer_insert(sbuffer_t *buffer, sensor_data_t *data) {
         buffer->tail->next = dummy;
         buffer->tail = buffer->tail->next;
     }
+
+    pthread_cond_signal(&sbCondvar);
+    pthread_mutex_unlock(&sbMutex);
+
     return SBUFFER_SUCCESS;
 }
