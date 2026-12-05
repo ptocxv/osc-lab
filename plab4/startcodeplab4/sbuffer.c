@@ -24,8 +24,8 @@ struct sbuffer {
     sbuffer_node_t *tail;       /**< a pointer to the last node in the buffer */
 };
 
-pthread_mutex_t sbMutex;
-pthread_cond_t sbCondvar; 
+pthread_mutex_t sbMutex; // buffer mutex, guarantee only one access to the buffer at a time
+pthread_cond_t sbCondvar; // condition variable - "buffer is empty?"
 
 int sbuffer_init(sbuffer_t **buffer) {
     *buffer = malloc(sizeof(sbuffer_t));

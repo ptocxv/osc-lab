@@ -8,7 +8,7 @@
 
 #include "sbuffer.h"
 
-pthread_mutex_t fMutex;
+pthread_mutex_t fMutex; // file mutex, guarantee only 1 rthread writes to the file at a time
 
 void *wthread(void *arg){
     sbuffer_t *buffer = (sbuffer_t*) arg;
@@ -76,7 +76,6 @@ int main(){
     pthread_mutex_destroy(&fMutex);
 
     sbuffer_free(&buffer);
-    free(buffer);
     fclose(fp_sensor_db);
     return EXIT_SUCCESS;
 
