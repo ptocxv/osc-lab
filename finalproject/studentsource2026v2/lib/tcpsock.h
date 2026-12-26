@@ -124,4 +124,6 @@ int tcp_get_port(tcpsock_t *socket, int *port);
  */
 int tcp_get_sd(tcpsock_t *socket, int *sd);
 
+int tcp_set_timeout(tcpsock_t *socket, int seconds);
+
 #endif  //__TCPSOCK_H__

@@ -250,3 +250,11 @@ static tcpsock_t *tcp_sock_create() {
     }
     return s;
 }
+
+int tcp_set_timeout(tcpsock_t *socket, int seconds){
+    TCP_ERR_HANDLER(socket == NULL, return TCP_SOCKET_ERROR);
+    TCP_ERR_HANDLER(socket->cookie != MAGIC_COOKIE, return TCP_SOCKET_ERROR);
+    struct timeval timeout = {.tv_sec = seconds, .tv_usec = 0};
+    setsockopt(socket->sd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+    return TCP_NO_ERROR;
+}
