@@ -67,15 +67,22 @@ int sbuffer_free(sbuffer_t **buffer) {
     return SBUFFER_SUCCESS;
 }
 
-int sbuffer_remove(sbuffer_t *buffer, sensor_data_t *data, sbuffer_consumer_t consumer) {   
+int sbuffer_remove(sbuffer_t *buffer) {   
     sbuffer_node_t *dummy;
     if (buffer == NULL) return SBUFFER_FAILURE;
     
     pthread_mutex_lock(&sbMutex);
-    
-    //if (buffer->head == NULL) return SBUFFER_NO_DATA;
-    while(buffer->head == NULL){
-        pthread_cond_wait(&sbCondvar, &sbMutex);
+
+    while(buffer->head != NULL && buffer->head->datamgr_read == true && buffer->head->storagemgr_read == true){
+        dummy = buffer->head;
+        if (buffer->head == buffer->tail) // buffer has only one node
+        {
+            buffer->head = buffer->tail = NULL;
+        } else  // buffer has many nodes empty
+        {
+            buffer->head = buffer->head->next;
+        }
+        free(dummy);
     }
 
     if(buffer->head->data.id == 0){ // end-of-stream marker (EOS)
@@ -83,17 +90,6 @@ int sbuffer_remove(sbuffer_t *buffer, sensor_data_t *data, sbuffer_consumer_t co
         pthread_mutex_unlock(&sbMutex);
         return SBUFFER_NO_DATA;
     }
-    
-    *data = buffer->head->data;
-    dummy = buffer->head;
-    if (buffer->head == buffer->tail) // buffer has only one node
-    {
-        buffer->head = buffer->tail = NULL;
-    } else  // buffer has many nodes empty
-    {
-        buffer->head = buffer->head->next;
-    }
-    free(dummy);
 
     pthread_mutex_unlock(&sbMutex);
 
@@ -121,7 +117,34 @@ int sbuffer_insert(sbuffer_t *buffer, sensor_data_t *data) {
         buffer->tail = buffer->tail->next;
     }
 
-    pthread_cond_signal(&sbCondvar);
+    pthread_cond_broadcast(&sbCondvar);
+    pthread_mutex_unlock(&sbMutex);
+
+    return SBUFFER_SUCCESS;
+}
+
+int sbuffer_read(sbuffer_t *buffer, sensor_data_t *data, sbuffer_consumer_t consumer){
+    if (buffer == NULL) return SBUFFER_FAILURE;
+
+    pthread_mutex_lock(&sbMutex);
+    sbuffer_node_t *node_curr = NULL;
+
+    do{
+        node_curr = buffer->head;
+
+        while(node_curr != NULL){ // finding the unread node
+            if(consumer == datamgr && node_curr->datamgr_read == false) break;
+            if(consumer == storagemgr && node_curr->storagemgr_read == false) break;
+            node_curr = node_curr->next;
+        }
+        if(node_curr == NULL) pthread_cond_wait(&sbCondvar, &sbMutex);
+    }while(node_curr == NULL);
+
+    *data = node_curr->data;
+
+    if(consumer == datamgr) node_curr->datamgr_read = true;
+    else if(consumer == storagemgr) node_curr->storagemgr_read = true;
+
     pthread_mutex_unlock(&sbMutex);
 
     return SBUFFER_SUCCESS;

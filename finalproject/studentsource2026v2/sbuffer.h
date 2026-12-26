@@ -38,7 +38,7 @@ int sbuffer_free(sbuffer_t **buffer);
  * \param data a pointer to pre-allocated sensor_data_t space, the data will be copied into this structure. No new memory is allocated for 'data' in this function.
  * \return SBUFFER_SUCCESS on success and SBUFFER_FAILURE if an error occurred
  */
-int sbuffer_remove(sbuffer_t *buffer, sensor_data_t *data, sbuffer_consumer_t consumer);
+int sbuffer_remove(sbuffer_t *buffer);
 
 /**
  * Inserts the sensor data in 'data' at the end of 'buffer' (at the 'tail')
@@ -47,5 +47,7 @@ int sbuffer_remove(sbuffer_t *buffer, sensor_data_t *data, sbuffer_consumer_t co
  * \return SBUFFER_SUCCESS on success and SBUFFER_FAILURE if an error occured
 */
 int sbuffer_insert(sbuffer_t *buffer, sensor_data_t *data);
+
+int sbuffer_read(sbuffer_t *buffer, sensor_data_t *data, sbuffer_consumer_t consumer);
 
 #endif  //_SBUFFER_H_
