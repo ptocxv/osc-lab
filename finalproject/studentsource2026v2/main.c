@@ -99,6 +99,8 @@ int main(int argc, char *argv[]){
     sbuffer_t *buffer;
     if(sbuffer_init(&buffer) != SBUFFER_SUCCESS) return EXIT_FAILURE;
 
+    connmgr_args_t connmgr_args = {.port = atoi(argv[1]), .max_conn = atoi(argv[2]), .buffer = buffer};
+
     write_to_log_process("Sensor node 15 has opened a new connection");
     write_to_log_process("Sensor node 15 has closed the connection");
 
