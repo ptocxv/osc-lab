@@ -6,6 +6,8 @@
 #include <pthread.h>
 
 #include "config.h"
+#include "connmgr.h"
+#include "sbuffer.h"
 
 #define READ_END 0
 #define WRITE_END 1
@@ -86,8 +88,16 @@ int end_log_process(){
 
 }
 
-int main(){
+int main(int argc, char *argv[]){
+    if(argc < 3) {
+    	printf("Please provide the right arguments: first the port, then the max nb of clients");
+    	return -1;
+    }
+
     if(create_log_process() != 0) return EXIT_FAILURE;
+
+    sbuffer_t *buffer;
+    if(sbuffer_init(&buffer) != SBUFFER_SUCCESS) return EXIT_FAILURE;
 
     write_to_log_process("Sensor node 15 has opened a new connection");
     write_to_log_process("Sensor node 15 has closed the connection");

@@ -49,8 +49,10 @@ void *worker(void *arg){
 
     } while (result == TCP_NO_ERROR);
 
-    snprintf(msg, sizeof(msg), "Sensor node %" PRIu16 " has closed the connection", sensor_id);
-    write_to_log_process(msg);
+    if(opened){
+        snprintf(msg, sizeof(msg), "Sensor node %" PRIu16 " has closed the connection", sensor_id);
+        write_to_log_process(msg);
+    }
     
     tcp_close(&client);
     
@@ -73,7 +75,7 @@ void *connmgr(void *arg){
     do {
         if (tcp_wait_for_connection(server, &client) != TCP_NO_ERROR) exit(EXIT_FAILURE);
 
-        pthread_create(&workers[conn_counter], NULL, worker, client);
+        if(pthread_create(&workers[conn_counter], NULL, worker, client)) exit(EXIT_FAILURE);
 
         conn_counter++;
         
