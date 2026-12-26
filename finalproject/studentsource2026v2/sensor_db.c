@@ -1,4 +1,5 @@
 #include "sensor_db.h"
+#include "pthread.h"
 #include "sbuffer.h"
 
 #define BUFFER_SIZE 256
