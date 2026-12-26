@@ -85,7 +85,7 @@ int sbuffer_remove(sbuffer_t *buffer) {
         free(dummy);
     }
 
-    if(buffer->head->data.id == 0){ // end-of-stream marker (EOS)
+    if(buffer->head != NULL && buffer->head->data.id == 0 && buffer->head->data.value == 0 && buffer->head->data.ts == 0){ // end-of-stream marker (EOS)
         pthread_cond_broadcast(&sbCondvar);  // ensure all reader threads wake up and detect EOS
         pthread_mutex_unlock(&sbMutex);
         return SBUFFER_NO_DATA;
@@ -146,6 +146,8 @@ int sbuffer_read(sbuffer_t *buffer, sensor_data_t *data, sbuffer_consumer_t cons
     else if(consumer == storagemgr) node_curr->storagemgr_read = true;
 
     pthread_mutex_unlock(&sbMutex);
+
+    if(data->id == 0 && data->value == 0 && data->ts == 0) return SBUFFER_NO_DATA;
 
     return SBUFFER_SUCCESS;
 }
