@@ -7,6 +7,7 @@
 #include "sbuffer.h"
 
 #include <pthread.h>
+#include <stdbool.h>
 
 /**
  * basic node for the buffer, these nodes are linked together to create the buffer
@@ -14,6 +15,8 @@
 typedef struct sbuffer_node {
     struct sbuffer_node *next;  /**< a pointer to the next node*/
     sensor_data_t data;         /**< a structure containing the data */
+    bool datamgr_read;
+    bool storagemgr_read;
 } sbuffer_node_t;
 
 /**
