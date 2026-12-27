@@ -7,7 +7,7 @@
 #include <inttypes.h>
 
 #include "datamgr.h"
-#include "sbuffer.h"
+#include "pthread.h"
 
 #define BUFFER_SIZE 256
 
@@ -79,6 +79,7 @@ void datamgr_parse_sensor_files(FILE *fp_sensor_map, sbuffer_t *buffer){
     char msg[BUFFER_SIZE];
     my_element_t *tmp = (my_element_t *)malloc(sizeof(my_element_t));
     while(sbuffer_read(buffer, &sensor_data, datamgr) == SBUFFER_SUCCESS){
+        sbuffer_remove(buffer);
         tmp->sensor_id = sensor_data.id;
         int sensor_index = dpl_get_index_of_element(sensor_list, tmp);
         if(sensor_index == -1){
@@ -111,7 +112,6 @@ void datamgr_parse_sensor_files(FILE *fp_sensor_map, sbuffer_t *buffer){
             }
         }
         ref->running_avg = sum;
-        sbuffer_remove(buffer);
     }
     free(tmp);
 
@@ -119,7 +119,7 @@ void datamgr_parse_sensor_files(FILE *fp_sensor_map, sbuffer_t *buffer){
 
 void datamgr_free(){
     dpl_free(&sensor_list, true);
-    sensor_list == NULL;
+    sensor_list = NULL;
 }
 
 uint16_t datamgr_get_room_id(sensor_id_t sensor_id){
@@ -158,7 +158,6 @@ int datamgr_get_total_sensors(){
 
 void *datamgr_thread(void *arg){
     sbuffer_t *buffer = (sbuffer_t *) arg;
-    sensor_data_t data;
 
     FILE *fp_sensor_map = fopen("room_sensor.map", "r");
     if(fp_sensor_map == NULL) write_to_log_process("Fail to open room_sensor.map");
