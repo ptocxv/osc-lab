@@ -1,0 +1,52 @@
+1 1798381228 A new data.csv file has been created.
+2 1798381231 Sensor node 21 has opened a new connection
+3 1798381231 Sensor node 15 has opened a new connection
+4 1798381231 Data insertion from sensor 21 succeeded.
+5 1798381231 Data insertion from sensor 15 succeeded.
+6 1798381231 Sensor node 37 has opened a new connection
+7 1798381231 Data insertion from sensor 37 succeeded.
+8 1798381231 Sensor node 142 has opened a new connection
+9 1798381231 Sensor node 132 has opened a new connection
+10 1798381231 Data insertion from sensor 142 succeeded.
+11 1798381231 Data insertion from sensor 132 succeeded.
+12 1798381232 Data insertion from sensor 15 succeeded.
+13 1798381233 Data insertion from sensor 15 succeeded.
+14 1798381233 Data insertion from sensor 37 succeeded.
+15 1798381234 Data insertion from sensor 21 succeeded.
+16 1798381234 Data insertion from sensor 15 succeeded.
+17 1798381234 Data insertion from sensor 132 succeeded.
+18 1798381234 Data insertion from sensor 142 succeeded.
+19 1798381235 Sensor node 15 reports it's too hot (avg temp = 20.26)
+20 1798381235 Data insertion from sensor 15 succeeded.
+21 1798381235 Data insertion from sensor 37 succeeded.
+22 1798381236 Sensor node 15 reports it's too hot (avg temp = 20.25)
+23 1798381236 Data insertion from sensor 15 succeeded.
+24 1798381237 Data insertion from sensor 21 succeeded.
+25 1798381237 Sensor node 15 reports it's too hot (avg temp = 20.27)
+26 1798381237 Data insertion from sensor 37 succeeded.
+27 1798381237 Data insertion from sensor 15 succeeded.
+28 1798381237 Data insertion from sensor 132 succeeded.
+29 1798381237 Data insertion from sensor 142 succeeded.
+30 1798381238 Sensor node 15 reports it's too hot (avg temp = 20.27)
+31 1798381238 Data insertion from sensor 15 succeeded.
+32 1798381239 Sensor node 37 reports it's too hot (avg temp = 20.26)
+33 1798381239 Data insertion from sensor 37 succeeded.
+34 1798381239 Data insertion from sensor 15 succeeded.
+35 1798381239 Sensor node 15 reports it's too hot (avg temp = 20.26)
+36 1798381240 Data insertion from sensor 21 succeeded.
+37 1798381240 Sensor node 15 reports it's too hot (avg temp = 20.31)
+38 1798381240 Data insertion from sensor 132 succeeded.
+39 1798381240 Data insertion from sensor 15 succeeded.
+40 1798381240 Data insertion from sensor 142 succeeded.
+41 1798381241 Sensor node 37 reports it's too hot (avg temp = 20.25)
+42 1798381241 Data insertion from sensor 37 succeeded.
+43 1798381241 Data insertion from sensor 15 succeeded.
+44 1798381241 Sensor node 15 reports it's too hot (avg temp = 20.42)
+45 1798381242 Sensor node 15 reports it's too hot (avg temp = 20.56)
+46 1798381242 Data insertion from sensor 15 succeeded.
+47 1798381242 Sensor node 37 has closed the connection
+48 1798381242 Sensor node 132 has closed the connection
+49 1798381242 Sensor node 21 has closed the connection
+50 1798381242 Sensor node 15 has closed the connection
+51 1798381242 Sensor node 142 has closed the connection
+52 1798381242 The data.csv file has been closed.

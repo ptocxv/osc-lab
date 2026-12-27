@@ -9,6 +9,9 @@
 #include "connmgr.h"
 #include "sbuffer.h"
 
+#include "sensor_db.h"
+#include "datamgr.h"
+
 #define READ_END 0
 #define WRITE_END 1
 #define BUFFER_SIZE 256
@@ -101,8 +104,17 @@ int main(int argc, char *argv[]){
 
     connmgr_args_t connmgr_args = {.port = atoi(argv[1]), .max_conn = atoi(argv[2]), .buffer = buffer};
 
-    write_to_log_process("Sensor node 15 has opened a new connection");
-    write_to_log_process("Sensor node 15 has closed the connection");
+    pthread_t connection_thread, storage_thread, data_thread;
+    if(pthread_create(&data_thread, NULL, datamgr_thread, buffer) != 0) exit(EXIT_FAILURE);
+    if(pthread_create(&connection_thread, NULL, connmgr, &connmgr_args) != 0) exit(EXIT_FAILURE);
+    if(pthread_create(&storage_thread, NULL, storagemgr_thread, buffer) != 0) exit(EXIT_FAILURE);
+
+    pthread_join(connection_thread, NULL);
+    pthread_join(storage_thread, NULL);
+    pthread_join(data_thread, NULL);
+
+    sbuffer_free(&buffer);
+    end_log_process();
 
     end_log_process();
     return 0;
