@@ -33,8 +33,8 @@ void * element_copy(void * element) {
     copy->room_id = ((my_element_t*)element)->room_id;
     copy->running_avg = ((my_element_t*)element)->running_avg;
     copy->last_modified = ((my_element_t*)element)->last_modified;
-    copy->value_count = ((my_element_t*)element)->last_modified;
-    copy->value_index = ((my_element_t*)element)->last_modified;
+    copy->value_count = ((my_element_t*)element)->value_count;
+    copy->value_index = ((my_element_t*)element)->value_index;
     for(int i = 0; i < RUN_AVG_LENGTH; i++){
         copy->values[i] = ((my_element_t*)element)->values[i];
     }

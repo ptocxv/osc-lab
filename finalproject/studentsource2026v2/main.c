@@ -92,8 +92,8 @@ int end_log_process(){
 }
 
 int main(int argc, char *argv[]){
-    if(argc < 3) {
-    	printf("Please provide the right arguments: first the port, then the max nb of clients");
+    if(argc < 3 || atoi(argv[2]) <= 0) {
+    	printf("Please provide the right arguments");
     	return -1;
     }
 
@@ -114,8 +114,6 @@ int main(int argc, char *argv[]){
     pthread_join(data_thread, NULL);
 
     sbuffer_free(&buffer);
-    end_log_process();
-
     end_log_process();
     return 0;
 }
